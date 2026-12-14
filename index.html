@@ -54,6 +54,46 @@ header>*{min-width:0}
 #griglia{gap:calc(var(--u)*2.4) 1.8vw}
 .tabella{padding:calc(var(--u)*2) 1.4vw;gap:calc(var(--u)*1.6) 1vw}
 
+
+/* ---- Versione telefono / schermo verticale: tabelle in colonna, testata fissa in alto ---- */
+@media (max-width:820px),(orientation:portrait) and (max-width:1100px){
+  html,body{height:auto;min-height:100%;overflow:auto}
+  body{display:block;padding:0 12px max(16px,env(safe-area-inset-bottom));background-attachment:fixed}
+  header{position:sticky;top:0;z-index:5;margin:max(8px,env(safe-area-inset-top)) 0 12px;padding:10px 14px;gap:6px 12px;
+    grid-template-columns:1fr auto;grid-template-areas:"tit ult" "com com";border-width:2px;border-radius:14px}
+  .titolo{grid-area:tit}
+  .titolo small{font-size:12px;letter-spacing:.1em;margin-bottom:4px;white-space:normal;line-height:1.25}
+  .titolo h1{font-size:clamp(22px,7vw,32px);white-space:normal;line-height:1.05}
+  .ultimo-box{grid-area:ult;justify-self:end;gap:10px}
+  .ultimo-box .etichetta,#storico{display:none}
+  #ultimo{width:68px;height:68px;font-size:34px;border-width:3px}
+  .comandi{grid-area:com;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+  #conteggio{font-size:20px}
+  #schermo{display:none}
+  .comandi button{font-size:16px;padding:8px 16px;min-height:44px}
+  #griglia{display:grid;grid-template-columns:1fr;grid-template-rows:none;gap:14px}
+  .tabella{padding:12px;gap:8px;grid-template-rows:none}
+  .cella{aspect-ratio:1/1;width:100%;height:auto}
+  .cella .num{font-size:46cqmin}
+}
+/* Telefono in orizzontale: 3 tabelle per riga, si scorre */
+@media (orientation:landscape) and (max-height:520px){
+  html,body{height:auto;overflow:auto}
+  body{display:block;padding:8px 12px}
+  header{position:sticky;top:0;z-index:5;margin-bottom:10px;padding:6px 14px;grid-template-columns:auto 1fr auto}
+  .titolo small{display:none}
+  .titolo h1{font-size:22px}
+  .ultimo-box .etichetta{font-size:12px}
+  #ultimo{width:52px;height:52px;font-size:26px;border-width:3px}
+  #storico{font-size:18px}
+  #conteggio{font-size:18px}
+  .comandi{flex-direction:row;align-items:center;gap:10px}
+  .comandi button{font-size:14px;padding:4px 10px;min-height:36px}
+  #griglia{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:none;gap:10px}
+  .tabella{padding:8px;gap:6px;grid-template-rows:none}
+  .cella{aspect-ratio:1/1;width:100%;height:auto}
+  .cella .num{font-size:46cqmin}
+}
 </style>
 </head>
 <body data-tema="2-maglione">
