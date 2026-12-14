@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tombola degli Orrori — Maglione brutto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--u:min(1vh,.5625vw);--font:'Lato','Segoe UI',system-ui,sans-serif;--script:'Pacifico','Segoe Script',cursive}
+body{font-family:var(--font);background:#5a0b12 url(img/sfondo-2-maglione.webp) center/cover no-repeat;color:#fff}
+.titolo h1{font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.titolo h1 i{font-family:var(--script);font-style:normal;font-weight:400;text-transform:none;letter-spacing:0}
+.titolo small{font-weight:700;white-space:nowrap}
+.titolo .logo{height:3.4vh;vertical-align:middle;margin-right:.8vw;filter:grayscale(1) brightness(4)}
+#ultimo{font-weight:900}
+.comandi button{border-radius:10px;font-weight:700;transition:transform .18s,filter .18s}
+.comandi button:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.comandi button:active{transform:scale(.97)}
+.cella{transition:transform .18s}
+.cella:hover{transform:translateY(-2px)}
+.cella:active{transform:scale(.95)}
+
+header{background:#b71928;border:3px solid #fbf3e4;border-radius:14px;padding:0 2vw}
+.titolo,.ultimo-box,.comandi{color:#fff}
+.titolo h1 i{color:#fff}
+.titolo .logo{display:none}
+.comandi button{background:#fff;color:#b71928;border:2px solid #1f6b3a}
+.tabella{background:#fbf3e4;border:3px dashed #1f6b3a;border-radius:14px;outline:4px solid #fbf3e4;outline-offset:0}
+.cella{font-weight:900;color:#8a0f1c;border-radius:0}
+.cella .num{font-size:48cqmin;display:grid;place-items:center;height:min(100cqh,100cqw);aspect-ratio:1;border-radius:50%;background:#fff;border:2px solid #e3d3b5;transition:border-color .18s,background .18s}
+.cella:hover .num{border-color:#1f6b3a}
+.cella.estratto .num{background:#1f6b3a;color:#fff;border:3px solid #fff;box-shadow:0 0 0 3px #1f6b3a}
+.cella.ultima .num{background:#b71928;box-shadow:0 0 0 3px #b71928,0 0 22px #ffd43b}
+#ultimo{color:#fff;background:#1f6b3a;border:3px solid #fff;border-radius:50%;padding:0 1vw;min-width:2.2ch}
+
+
+/* ---- Rifiniture: spazi, margini, scritte più grandi ---- */
+body{padding:calc(var(--u)*2.4) 2.2vw;gap:calc(var(--u)*2.2)}
+header{flex:0 0 calc(var(--u)*18);padding:calc(var(--u)*1) 2.2vw;gap:1.6vw;grid-template-columns:auto 1fr auto}
+header>*{min-width:0}
+.ultimo-box{justify-self:center;gap:1.4vw}
+.titolo small{font-size:calc(var(--u)*2.5);letter-spacing:.16em;margin-bottom:calc(var(--u)*1);white-space:nowrap}
+.titolo h1{font-size:calc(var(--u)*5.6);white-space:nowrap}
+.ultimo-box .etichetta{font-size:calc(var(--u)*2.6);line-height:1.25;letter-spacing:.14em;font-weight:700}
+#ultimo{font-size:calc(var(--u)*8.5);line-height:1;display:grid;place-items:center;width:calc(var(--u)*15);height:calc(var(--u)*15);min-width:0;padding:0;border-width:4px;border-radius:50%;text-shadow:none}
+#storico{font-size:calc(var(--u)*4);font-weight:700;gap:.9vw;opacity:.95;min-width:0;white-space:nowrap}
+#storico span:nth-child(n+4){display:none}
+.comandi{gap:calc(var(--u)*1.4)}
+.comandi div{display:flex;gap:.8vw}
+#conteggio{font-size:calc(var(--u)*4.6);font-weight:900;white-space:nowrap}
+.comandi button{font-size:calc(var(--u)*2.4);padding:calc(var(--u)*1) 1.2vw;min-height:calc(var(--u)*5.4);border-radius:12px;white-space:nowrap}
+#griglia{gap:calc(var(--u)*2.4) 1.8vw}
+.tabella{padding:calc(var(--u)*2) 1.4vw;gap:calc(var(--u)*1.6) 1vw}
+
+</style>
+</head>
+<body data-tema="2-maglione">
+<header>
+  <div class="titolo"><small><img class="logo" src="img/il-logo.png" alt="">Immaginazione e Lavoro · 17 dicembre</small><h1>Tombola degli <i>Orrori</i></h1></div>
+  <div class="ultimo-box"><div class="etichetta">Ultimo<br>estratto</div><div id="ultimo">—</div><div id="storico" aria-label="Estratti precedenti"></div></div>
+  <div class="comandi"><div id="conteggio">0 / 90</div><div><button id="schermo" type="button">Schermo intero</button><button id="azzera" type="button">Azzera</button></div></div>
+</header>
+<main id="griglia" aria-label="Tabellone dei 90 numeri"></main>
+<script src="tabellone.js"></script>
+</body>
+</html>

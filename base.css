@@ -1,0 +1,31 @@
+/* Impaginazione comune: tutto in una schermata 16:9, 6 tabelle (3 x 2) da 15 numeri (5 x 3). */
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { display: flex; flex-direction: column; padding: 1.6vh 1.6vw; gap: 1.6vh; user-select: none; }
+
+header { flex: 0 0 15vh; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2vw; }
+.titolo { line-height: 1; }
+.titolo small { display: block; font-size: 2.2vh; letter-spacing: .3em; text-transform: uppercase; margin-bottom: .6vh; }
+.titolo h1 { font-size: 7vh; }
+
+.ultimo-box { display: flex; align-items: center; gap: 1.6vw; }
+.ultimo-box .etichetta { font-size: 2vh; text-transform: uppercase; letter-spacing: .25em; text-align: right; }
+#ultimo { font-size: 12vh; line-height: 1; min-width: 2ch; text-align: center; }
+#ultimo.colpo { animation: colpo .5s ease-out; }
+@keyframes colpo { 0% { transform: scale(2.2); opacity: 0; } 60% { transform: scale(.92); } 100% { transform: scale(1); opacity: 1; } }
+#storico { display: flex; gap: .7vw; font-size: 3.4vh; opacity: .75; min-width: 18vw; }
+
+.comandi { display: flex; flex-direction: column; align-items: flex-end; gap: 1vh; }
+#conteggio { font-size: 4vh; }
+.comandi div { display: flex; gap: .8vw; }
+.comandi button { font: inherit; font-size: 1.9vh; padding: .7vh 1.2vw; cursor: pointer; }
+
+#griglia { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 1.6vh 1.2vw; }
+.tabella { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(3, 1fr); gap: .8vh .5vw; padding: 1vh .7vw; min-height: 0; }
+.cella { container-type: size; display: grid; place-items: center; cursor: pointer; position: relative; padding: 0; font: inherit; color: inherit; background: none; border: 0; -webkit-tap-highlight-color: transparent; }
+.cella .num { font-size: 52cqmin; line-height: 1; position: relative; z-index: 1; }
+.cella:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.cella.estratto.ultima { animation: pop .45s ease-out; }
+@keyframes pop { 0% { transform: scale(1.35); } 100% { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
